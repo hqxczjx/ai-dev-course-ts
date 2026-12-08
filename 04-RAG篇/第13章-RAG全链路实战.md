@@ -370,10 +370,10 @@ export function httpReranker(opts: HttpRerankerOptions = {}): Reranker {
 | 厂商 | 模型 | 计费（2026-11 复核） | 备注 |
 |---|---|---|---|
 | 硅基流动 | `BAAI/bge-reranker-v2-m3`（另有 `Qwen/Qwen3-Reranker-8B/4B/0.6B`，支持 instruction） | **免费**（`Pro/` 版 ¥0.07/1M；以模型广场为准） | 国内零成本路线收官件 |
-| Cohere | `rerank-v5.0-pro` / `rerank-v5.0-fast`（Rerank 5，2026-10 发布，32K 上下文；旧 `rerank-v3.5` 只有 4K） | 官方仍以 search unit 定义计费（1 unit = 1 query + ≤100 docs），API 单价以官网/控制台为准 | 官方称分数经校准，可跨 query 用同一阈值 |
+| Cohere | `rerank-v5.0-pro` / `rerank-v5.0-fast`（Rerank 5，2026-10-21 发布，32K 上下文；旧 `rerank-v3.5` 只有 4K） | **按 token 计费**：Pro $0.05 / Fast $0.02 per 1M tokens（官方发布博客，2026-12 核实）；官网定价 FAQ 还留着旧的按次口径（1 search unit = 1 query + ≤100 docs），没写明适用哪些模型 | 官方称分数经校准，可跨 query 用同一阈值 |
 | Voyage | `rerank-3` / `rerank-3-lite` | $0.05 / $0.02 per 1M tokens，前 200M token 免费 | 参数 `top_k`、响应字段 `data` |
 
-成本要会算：按次（search unit）和按 token 两种计费口径都存在（有二手报道称 Rerank 5 改为按 token 计费，但没有找到一手来源），选型前用「平均文档长度 × 每次文档数 × 月查询量」把月成本算一遍。
+成本要会算：Cohere Rerank 5 和 Voyage 现在都按 token 计费，单价也恰好一样（高配 $0.05、轻量 $0.02 per 1M tokens），文档越长越贵；旧的按次（search unit）口径只看查询次数和文档数。选型前用「平均文档长度 × 每次文档数 × 月查询量」把月成本算一遍。
 
 ## 13.6 ⑦⑧⑨ 生成：编号片段、无证据拒答与引用校验
 

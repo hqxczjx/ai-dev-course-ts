@@ -10,10 +10,13 @@
 
 - npm registry：课程涉及的 66 个包
 - 厂商官方文档页：DeepSeek、Anthropic、智谱、Kimi、硅基流动、阿里百炼、Node 发布计划、MCP 规范、Claude Code、OWASP
-- OpenAI 与 Gemini：官方页面在本机网络下打不开，改用限定官方域名的搜索核对
+- Gemini、Cohere：同日开代理后读了官方原文
+- OpenAI：文档站直连、经代理都返回 403，仍用限定官方域名的搜索核对
 - 实测：
   - `code/` 升级依赖后跑 `pnpm check`，结果 77/77
   - 第 16 章的 Langfuse + OTel 锁定组合做了一次依赖解析
+  - LanceDB 0.42.1：`select` 不带 `_distance` 时的弃用警告
+  - Next.js 16.5.0 / 16.5.1：`next start` 的自动压缩是否缓冲 SSE
   - 网站重新构建
 
 ### 修了什么（P1）
@@ -37,6 +40,11 @@
   - 第 16 章：Langfuse 锁定版本升到 6.2.0；补充「`@opentelemetry/api` 也必须锁 1.9.1」的原因（latest 已是 1.10.0，超出 2.x 线 peer 范围）
   - 附录 B2/B9：AI SDK 7.1（只新增功能）、promptfoo 0.127（Node 要求变化）、autoevals 0.6、next 16.5 等版本快照
 - 规范：第 16 章补充 OTel GenAI 语义约定首个独立版本 v0.1.0（11-21）
+- 同日补核（详见 R13 第六节）
+  - 第 13 章与附录 B：Cohere Rerank 5 按 token 计费，Pro $0.05 / Fast $0.02 per 1M tokens（官方发布博客原文）
+  - 第 05 章：Next.js 自托管的自动压缩不会缓冲 SSE，Next 每写一块就 flush（16.5.0 / 16.5.1 实测）；`no-transform` 改为可选项
+  - 第 14 章：LanceDB 0.42.1 下 select 弃用警告仍在，课程写法不变，注释补上版本
+  - 附录 B：GPT-6.2 Astra 同样适用 >272K 长上下文价；Gemini 4 Carbon 的「10-28 发布」改为官方博客的说法
 - 措辞：第 15 章与附录 B 的 OpenAI Evals 改为「已于 11-30 关停」
 - 附录 B 厂商动态
   - 新模型：智谱 GLM-5.4（12-02）、百炼 qwen4-max（11-16，¥10/¥30）
@@ -46,12 +54,8 @@
 ### 已知待核实
 
 - 上一轮的「OWASP Agentic Top 10 条目名称」已核实，从本列表移除
-- 仍待核实（沿用上一轮）：
-  - Next.js 对 route handler 的自动压缩是否会缓冲 SSE
-  - Cohere Rerank 5 的官方计费方式
-- 本轮新增：
-  - GPT-6.2 是否同样适用「>272K 整单长上下文价」
-  - LanceDB 0.42 下第 14 章提到的 select 弃用警告是否还在
+- 本轮初稿列出的四项已于同日核实并改完：Next.js 压缩与 SSE、Cohere Rerank 5 计费、GPT-6.2 的 >272K 规则、LanceDB 0.42 select 警告
+- 仍待核实：OpenAI 定价页原文。本机网络下打不开，GPT-6.2 的数字来自官方域名检索摘要
 
 ### 下次复核
 
