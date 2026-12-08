@@ -172,14 +172,14 @@ export function cosineSim(a: number[], b: number[]): number {
 教程主线选 **LanceDB**（`@lancedb/lancedb`，Rust 内核 + 原生绑定，macOS/Linux/Windows 都有预编译包，Node ≥ 22）——嵌入式意味着装包后即用，不需要 Docker，数据就是本地一个目录：
 
 ```bash
-pnpm add @lancedb/lancedb@^0.41 apache-arrow   # 0.41（2026-10-29）起 apache-arrow 的 peer 范围放宽到 <22，可以直接装 arrow 21
+pnpm add @lancedb/lancedb@^0.42 apache-arrow   # 0.41（2026-10-29）起 apache-arrow 的 peer 范围放宽到 <22，可以直接装 arrow 21；0.x 的 ^ 不跨次版本，课程代码已在 0.42.1 上验证
 # pnpm 12 会拦截原生包的构建脚本：按提示执行 pnpm approve-builds onnxruntime-node sharp
 # （这两个来自 LanceDB 的可选依赖 @huggingface/transformers，只用外部 embedding API 时可以不批准）
 ```
 
 > 用 npm 安装时，如果运行报 `Cannot find native binding`，说明平台对应的原生包（如 `@lancedb/lancedb-darwin-arm64`，解压后约 260MB）没装上——npm 对可选依赖有已知问题，网络中断时也会静默跳过。重新执行一次 `npm install`，或按报错提示删掉 `node_modules` 和锁文件后重装。
 
-下面是课程的封装。它和网上大多数旧写法有**四处不同**，都对照 0.41 的类型定义与官方文档改过（2026-11 复核）：
+下面是课程的封装。它和网上大多数旧写法有**四处不同**，都对照 0.41 的类型定义与官方文档改过（2026-11 复核；2026-12 在 0.42.1 上重跑 `code/` 的类型检查与测试，写法不变）：
 
 1. `lancedb.Table` **不是泛型**，`openTable` 也不收类型参数（写成 `Table<Chunk>` 会报 TS2315）——行类型自己声明，查询结果自己转换。
 2. 建表用 `createEmptyTable` + 显式 Arrow schema + `existOk: true`：表已存在就直接打开，**不需要「种子行」**，也不会因为写了 `overwrite` 每次重启都清库。`tableNames()` 已标弃用（0.41 改用惰性迭代的 `listTables()`），这样写也就用不着它。
@@ -280,7 +280,7 @@ const hrOnly = await store.search("工资几号发", 5, { roles: ["hr"] }); // �
 - **什么时候建索引**：数据量到十万行级以上、延迟不可接受时，再建 ANN 索引，查询才会走近似检索（召回可能略降）：
 
 ```ts
-// ⚠️ 接口示意（未收入 code/；选项名来自 0.41 的类型定义，未实测）
+// ⚠️ 接口示意（未收入 code/；选项名来自 0.41 / 0.42 的类型定义，未实测）
 await table.createIndex("vector", { config: lancedb.Index.ivfPq({ distanceType: "cosine" }) });
 ```
 
@@ -360,7 +360,7 @@ const { points } = await client.query("chunks", {
 
 | 方案 | 包名 | 形态 | 混合检索 | 定位 |
 |---|---|---|---|---|
-| **LanceDB** | `@lancedb/lancedb` 0.41.x | 嵌入式 | 内置 BM25 + hybrid（中文需换分词器） | **入门/个人项目** |
+| **LanceDB** | `@lancedb/lancedb` 0.42.x | 嵌入式 | 内置 BM25 + hybrid（中文需换分词器） | **入门/个人项目** |
 | pgvector+Drizzle | `drizzle-orm` 0.45.x | 自托管 PG | 需配 PG 全文检索 | 已有 PG 的团队 |
 | **Qdrant** | `@qdrant/js-client-rest` 1.20.x | Docker/云 | 服务端 BM25 + RRF（1.20+） | **生产** |
 | Chroma | `chromadb` 3.5.x | server（**JS 无嵌入式**，那是 Python 独占） | 过滤式，弱 | 巡礼即可 |

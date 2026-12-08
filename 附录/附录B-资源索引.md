@@ -10,14 +10,14 @@
 
 | 资源 | 链接 | 备注 |
 |---|---|---|
-| OpenAI 文档+定价 | https://developers.openai.com/api/docs/pricing | GPT-6 Astra $10/$50；GPT-6.1 Sol $2/$10；GPT-6.1 Terra $1/$5（2026-10-26 新增的中档）；GPT-6 Luna $0.10/$0.50；均 1.05M 上下文 / 128K 输出；**单次输入 >272K 时整单按长上下文价（输入 2x、输出 1.5x）**。o4-mini 已于 2026-10-23 关停；o3 / gpt-5 / gpt-5-mini / gpt-5-nano 于 2026-12-11 关停，gpt-5.1 于 2027-04-01 关停；GPT-5.x 已不是现役旗舰（gpt-5.2 仍在定价页上）。GPT-6 系的工具调用只走 Responses API（2026-11 复核） |
-| OpenAI 弃用与关停时间表 | https://developers.openai.com/api/docs/deprecations | 换模型前先查：whisper-1 / tts-1 / gpt-image-1、Evals 平台（2026-11-30 关停）等都在这页（2026-11 复核） |
-| Anthropic 模型与定价 | https://platform.claude.com/docs/en/about-claude/pricing | Claude Fable 5.2 $8/$40（2026-11-09 发布，取代 Fable 5.1 的 $10/$50 成为最强档）；Opus 5.5 $4/$20；Sonnet 5.5 $2/$10；Haiku 5.5 $0.10/$0.50 起（单次 prompt >100K 整单 $0.50/$2.50）；均 1M 上下文 / 128K 输出；缓存读 0.025x-0.1x、写 1.25x（5 分钟）/ 2x（1 小时）；Batch 五折（2026-11 复核） |
-| Gemini 定价 | https://aistudio.google.com/docs/pricing | **Gemini 文档已整体迁到 aistudio.google.com/docs**（原 ai.google.dev/gemini-api/docs 地址会 301 跳转）。Gemini 4 Carbon（2026-10-28 发布，官方称最强推理模型，**分阶段开放**，不要当成人人可调的默认模型）与 Gemini 4 Argon（高效档）同价：$2/$10（至 2026-11-30；12-01 起 $4/$20），无免费层；3.8/3.6 Flash $0.75/$3.75（至 2026-12-31；2027-01-01 起 $1.50/$7.50），有限速免费层（2026-11 复核） |
-| DeepSeek 文档（中文） | https://api-docs.deepseek.com/zh-cn/quick_start/pricing | deepseek-flash **分时计价**（空闲/高峰）：输入 ¥1/¥2、输出 ¥4/¥8，缓存命中 ¥0.02/¥0.04；1M 上下文；支持图像理解（deepseek-v4-pro 不支持）；Search/Fetch 自 2026-11-01 起 ¥5/千次成功请求；旧名 deepseek-chat 官方 2026-04-24 预告停用、价格页已不再列出（2026-11 复核） |
-| 智谱 GLM 定价 | https://docs.bigmodel.cn/cn/guide/start/pricing | **GLM-4.7-Flash（200K）与 GLM-4.6V-Flash 完全免费**；另有免费的 CogView-3-Flash（生图）（2026-11 复核） |
-| Kimi 文档 | https://platform.kimi.com/docs/pricing/chat | 现役 K3.1 Pro（`kimi-k3.1-pro`，2026-10-24 发布，1M 上下文，¥13 入（命中 ¥1.3）/ ¥68 出）；**K2 系列（含 kimi-k2.6）2026-10-31 起不再对新注册用户开放，计划 2026 年 12 月底全部下线**；API 域名仍是 api.moonshot.cn（2026-11 复核） |
-| 阿里百炼 | https://help.aliyun.com/zh/model-studio/ | qwen3.8-max ¥12/¥36、qwen3.7-plus ≤256K ¥2/¥8（限时 8 折）、qwen3.8-flash ¥0.8/¥2.7（北京地域）；新用户每模型 100 万 tokens 免费额度（仅北京地域，90 天）（2026-11 复核） |
+| OpenAI 文档+定价 | https://developers.openai.com/api/docs/pricing | **GPT-6.2 Astra $8/$40（缓存读 $0.40）与 GPT-6.2 Sol $2/$10（2026-11-17 发布，现为官方「最新模型」）**；GPT-6 Astra $10/$50 仍在售；GPT-6.1 Sol $2/$10；GPT-6.1 Terra $1/$5（2026-10-26 新增的中档）；GPT-6 Luna $0.10/$0.50；均 1.05M 上下文 / 128K 输出；**单次输入 >272K 时整单按长上下文价（输入 2x、输出 1.5x；GPT-6 / 6.1 已核实，6.2 以定价页为准）**。o4-mini 已于 2026-10-23 关停；o3 / gpt-5 / gpt-5-mini / gpt-5-nano 于 2026-12-11 关停，gpt-5.1 于 2027-04-01 关停；GPT-5.x 已不是现役旗舰（gpt-5.2 仍在定价页上）。GPT-6 系（含 6.2）的工具调用只走 Responses API（2026-12 复核） |
+| OpenAI 弃用与关停时间表 | https://developers.openai.com/api/docs/deprecations | 换模型前先查：whisper-1 / tts-1 / gpt-image-1、Evals 平台（已于 2026-11-30 关停）等都在这页（2026-12 复核） |
+| Anthropic 模型与定价 | https://platform.claude.com/docs/en/about-claude/pricing | Claude Fable 5.2 $8/$40（2026-11-09 发布，取代 Fable 5.1 的 $10/$50 成为最强档）；Opus 5.5 $4/$20；Sonnet 5.5 $2/$10；Haiku 5.5 $0.10/$0.50 起（单次 prompt >100K 整单 $0.50/$2.50）；均 1M 上下文 / 128K 输出；缓存读 0.025x-0.1x、写 1.25x（5 分钟）/ 2x（1 小时）；Batch 五折。旧型号：Sonnet 4.5 已于 2026-11-30 退役，Opus 4.5 计划 2027-01-22 退役（2026-12 复核） |
+| Gemini 定价 | https://aistudio.google.com/docs/pricing | **Gemini 文档已整体迁到 aistudio.google.com/docs**（原 ai.google.dev/gemini-api/docs 地址会 301 跳转）。Gemini 4 Carbon（`gemini-4-carbon`，官方称最强推理模型，10-28 发布、**2026-11-10 起正式可用**）$4/$20（12-01 起的标准价；此前首发价 $2/$10），缓存读 $0.20；Gemini 4 Neon（2026-11-18 正式可用，偏快速响应）$3/$15；Gemini 4 Hydrogen $1.50/$7.50，有免费层；Carbon 与 Neon 没有免费层。**Gemini 4 Argon 已于 2026-12-01 宣布弃用：12-15 起发给 `gemini-4-argon` 的请求会自动转到 Carbon，并按 Carbon 价计费**，代码里写死 Argon 的要改模型名；3.8/3.6 Flash $0.75/$3.75（至 2026-12-31；2027-01-01 起 $1.50/$7.50），有限速免费层（2026-12 复核） |
+| DeepSeek 文档（中文） | https://api-docs.deepseek.com/zh-cn/quick_start/pricing | deepseek-flash **分时计价**（空闲/高峰）：输入 ¥1/¥2、输出 ¥4/¥8，缓存命中 ¥0.02/¥0.04；1M 上下文；支持图像理解（deepseek-v4-pro 不支持）；单独调用 Search/Fetch API 自 2026-11-01 起 ¥5/千次成功请求，但 11-18 起模型调用中触发的服务端搜索、抓取不再按次收费，只按拼进上下文的 token 计费；旧名 deepseek-chat 官方 2026-04-24 预告停用、价格页已不再列出；flash 与 v4-pro 也已支持 Responses API 和 Anthropic 格式接口（2026-12 复核） |
+| 智谱 GLM 定价 | https://docs.bigmodel.cn/cn/guide/start/pricing | **GLM-4.7-Flash（200K）与 GLM-4.6V-Flash 完全免费**；另有免费的 CogView-3-Flash（生图）。新旗舰 GLM-5.4（2026-12-02 按量 API 上线，¥8/¥28，与 GLM-5.3 同价，1M 上下文，支持图片/视频/文件输入）（2026-12 复核） |
+| Kimi 文档 | https://platform.kimi.com/docs/pricing/chat | 现役 K3.1 Pro（`kimi-k3.1-pro`，2026-10-24 发布，1M 上下文，¥13 入（命中 ¥1.3）/ ¥68 出）；**K2 系列（含 kimi-k2.6）2026-10-31 起不再对新注册用户开放，计划 2026 年 12 月底全部下线**；API 域名仍是 api.moonshot.cn（2026-12 复核） |
+| 阿里百炼 | https://help.aliyun.com/zh/model-studio/ | **qwen4-max ¥10/¥30（2026-11-16 正式版上线，比上一代便宜）**、qwen3.8-max ¥12/¥36、qwen3.7-plus ≤256K ¥2/¥8（限时 8 折）、qwen3.8-flash ¥0.8/¥2.7（北京地域）；新用户每模型 100 万 tokens 免费额度（仅北京地域，90 天）（2026-12 复核） |
 | OpenRouter（聚合网关） | https://openrouter.ai/docs | 与厂商同价；支持支付宝（充值手续费 5.5%）（本轮未复核） |
 | 硅基流动 | https://siliconflow.cn/pricing | `BAAI/bge-m3` embedding 与 `BAAI/bge-reranker-v2-m3` **免费**（注意别选收费的 `Pro/BAAI/bge-m3`）；另有免费的 `FunAudioLLM/SenseVoiceSmall`（ASR）与 `Kwai-Kolors/Kolors`（生图）（2026-11 复核） |
 | 结构化输出支持情况 | 以各家官方文档为准 | 已核实：DeepSeek/GLM/Kimi/OpenAI 支持 JSON mode（`json_object`）；OpenAI 支持 `json_schema` + `strict`；Anthropic 的 OpenAI 兼容端点**只收** `json_schema` + `strict`（`json_object` 直接 400）（2026-11 复核） |
@@ -26,7 +26,7 @@
 
 | 资源 | 链接 | 状态快照 |
 |---|---|---|
-| **Vercel AI SDK**（教程主力） | https://ai-sdk.dev/docs/introduction | `ai` v7；旧写法 `generateObject`（v6 起弃用）/ `parameters`（v5 起改 `inputSchema`）/ `ai/react`（已改 `@ai-sdk/react`）不要再照抄；工具审批用调用层的 `toolApproval`（`tool()` 上的 `needsApproval` 已弃用）（2026-11 复核） |
+| **Vercel AI SDK**（教程主力） | https://ai-sdk.dev/docs/introduction | `ai` v7；旧写法 `generateObject`（v6 起弃用）/ `parameters`（v5 起改 `inputSchema`）/ `ai/react`（已改 `@ai-sdk/react`）不要再照抄；工具审批用调用层的 `toolApproval`（`tool()` 上的 `needsApproval` 已弃用）。7.1（2026-12-03）只新增功能，课程写法不用改：`toolCallConcurrency`（限制并发执行工具，传 1 即串行）、`streamRetries`（流开始后出错可重试）、`experimental_createSteering()`（给运行中的 Agent 插话）、`toolSearch()` 按需发现工具、`WorkflowAgent` 持久化执行等（2026-12 复核） |
 | LangGraph.js | https://docs.langchain.com/oss/javascript/langgraph/overview | `@langchain/langgraph` 1.7.x（1.7.0 起 falsy 的 resume 值也能传入 `interrupt()`）；持久化 checkpointer 用 `@langchain/langgraph-checkpoint-sqlite` / `-postgres`（第 22 章）；旧站已重定向（2026-11 复核） |
 | LangChain.js | https://docs.langchain.com/oss/javascript/langchain/overview | 1.6.x；主 API 是 `createAgent`（LangGraph 的 `createReactAgent` 已弃用）（2026-11 复核） |
 | Mastra | https://mastra.ai/docs | TS 全家桶（Agent/Memory/Workflows/Evals/RAG）；建于 AI SDK provider 协议上；Memory 必须配 storage（如 `@mastra/libsql`）（2026-11 复核） |
@@ -58,13 +58,13 @@
 | **promptfoo** | https://www.promptfoo.dev/docs/getting-started/ | 0.125.x（需 Node ≥22.22）；断言大全见 /configuration/expected-outputs；2026-03 宣布被 OpenAI 收购，官方承诺继续开源（2026-11 复核） |
 | promptfoo CI Action | https://github.com/promptfoo/promptfoo-action | PR 自动评测评论 |
 | autoevals | https://github.com/braintrustdata/autoevals | `Factuality()` 等代码内打分器 |
-| **Langfuse** 文档 | https://langfuse.com/docs | TS SDK **v6**（锁 `@langfuse/*@6.1.1`；@langfuse/tracing + @langfuse/otel；OTel 必须锁 2.x 维护线：`@opentelemetry/sdk-node` / exporter `0.223.2` + `@opentelemetry/api@1.9.1`（npm dist-tag `latest-2`），不锁会 ERESOLVE；旧 @langfuse/nodejs 已废弃；需 Node 22+/自部署 Langfuse 4.59+）（2026-11 复核） |
+| **Langfuse** 文档 | https://langfuse.com/docs | TS SDK **v6**（锁 `@langfuse/*@6.2.0`；@langfuse/tracing + @langfuse/otel；OTel 必须锁 2.x 维护线：`@opentelemetry/sdk-node` / exporter `0.223.2` + `@opentelemetry/api@1.9.1`（npm dist-tag `latest-2`），不锁会 ERESOLVE；旧 @langfuse/nodejs 已废弃；需 Node 22+/自部署 Langfuse 4.59+）（2026-12 复核） |
 | Langfuse 自部署 | https://langfuse.com/self-hosting/deployment/docker-compose | docker compose（PG+ClickHouse+Redis+S3） |
 | Langfuse × AI SDK 7 | https://langfuse.com/integrations/frameworks/vercel-ai-sdk | `@langfuse/vercel-ai-sdk`（类名 `LangfuseVercelAiSdkIntegration`） |
 | Vercel AI SDK Telemetry | https://ai-sdk.dev/docs/ai-sdk-core/telemetry | 用 `ai` 包自带的 `registerTelemetry()` 注册集成；Langfuse 集成内部用 `@ai-sdk/otel`（1.0.x）生成 span，作为依赖自动安装、不用单独装；调用选项叫 `telemetry`（旧名 `experimental_telemetry`）；遵循 gen_ai.* 约定（第 16 章，2026-11 复核） |
 | OTel GenAI 语义约定 | https://github.com/open-telemetry/semantic-conventions-genai | Development 状态 |
 | DeepEval（TS 版） | https://deepeval.com/docs/getting-started | 2026 落地：Vitest 集成 + toPass()（0.x） |
-| OpenAI Evals（已弃用） | https://developers.openai.com/api/docs/deprecations | 2026-10-31 起只读、2026-11-30 关停 Dashboard 与 API；官方迁移指引指向 promptfoo（2026-11 复核） |
+| OpenAI Evals（已关停） | https://developers.openai.com/api/docs/deprecations | 2026-06-03 宣布弃用，2026-10-31 起只读，**已于 2026-11-30 关停 Dashboard 与 API**；官方迁移指引指向 promptfoo（2026-12 复核） |
 | Braintrust / LangSmith | https://www.braintrust.dev/ ・ https://docs.smith.langchain.com | 商业平台对比项（LangSmith 包名 `langsmith`） |
 
 ## B5. Agent 基础设施（第 9/17/18/19 章）
@@ -89,7 +89,7 @@
 
 | 资源 | 链接 | 备注 |
 |---|---|---|
-| OWASP LLM Top 10（2025 版） | https://genai.owasp.org/llm-top-10/ | 含中文 PDF；仍是 2025 版，无 2026 版（2026-11 复核） |
+| OWASP LLM Top 10（2026 版） | https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ | 2026-09 发布（官方 PDF）；编号相对 2025 版大幅调整：过度代理 LLM06→LLM03、无限制消耗 LLM10→LLM06、不当输出处理 LLM05→LLM10，系统提示泄露改为 LLM08 隐藏上下文暴露。条目页 genai.owasp.org/llm-top-10/ 仍展示 2025 版（有中文 PDF）（2026-12 复核） |
 | OWASP Agentic Top 10（2026 版） | https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ | ASI01-ASI10，2025-12-09 发布，专门针对会调工具、带委托权限行动的 Agent；与课程的对照见第 18 章 18.3.1（2026-11 复核；条目原文以官方 PDF 为准） |
 | OWASP 注入防御速查表 | https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html | 「权限必须在工具层执行」 |
 | Simon Willison 双 LLM 模式 | https://simonwillison.net/2023/Apr/25/dual-llm-pattern/ | 其博客整体值得跟随 |
@@ -129,20 +129,20 @@
 | 李宏毅生成式 AI | B 站搜「李宏毅 生成式AI」 | 中文，跟进最新进展 |
 | Prompt Engineering Guide | https://www.promptingguide.ai/zh | 中英知识库 |
 
-## B9. 版本快照（2026-11-13 npm registry 复核；写代码前建议 `npm view <pkg> version` 再确认）
+## B9. 版本快照（2026-12-08 npm registry 复核；写代码前建议 `npm view <pkg> version` 再确认）
 
 ```
-ai 7.0.x（AI SDK v7，2026-11 为 7.0.17x）  @langchain/langgraph 1.7.x     mastra 1.39 / @mastra/core 1.83（Node ≥22.13）
-openai（npm）7.55.x+                      langchain 1.6.x                @openai/agents 0.22
+ai 7.1.x（AI SDK v7，7.1.0 于 2026-12-03 发布，只加功能）  @langchain/langgraph 1.7.x     mastra 1.41 / @mastra/core 1.87（Node ≥22.13）
+openai（npm）7.71.x+                      langchain 1.6.x                @openai/agents 0.23
 zod 4.6.7                                 @modelcontextprotocol/server|client 2.4.x（旧单体包 sdk 1.32.2）
-@lancedb/lancedb 0.41.x（apache-arrow peer 放宽到 <22）   @qdrant/js-client-rest 1.20.x（Node ≥22）   drizzle-orm 0.45.x（drizzle-kit 0.31.x）
-promptfoo 0.125.x（Node ≥22.22）  autoevals 0.4.x   @langfuse/* 6.1.1（tracing/otel/openai/vercel-ai-sdk；OTel 锁 2.x 线 latest-2：sdk-node/exporter 0.223.2 + api 1.9.1）
-inngest 4.26.x                    e2b 2.64.x        @upstash/redis 1.41.x          deepeval 0.9.x（TS 版）
-@playwright/mcp 0.0.85            playwright 1.65.x
-llamaindex 0.12.1（停更互证）       chromadb 3.5.x    agents（CF）0.33.x
-@langchain/langgraph-checkpoint-sqlite 1.1.x / -postgres 1.1.x（第 22 章）   @ag-ui/core|client 1.0.x（第 20 章）
+@lancedb/lancedb 0.42.x（apache-arrow peer <22）   @qdrant/js-client-rest 1.20.x（Node ≥22）   drizzle-orm 0.45.x（drizzle-kit 0.31.x）
+promptfoo 0.127.x（Node ^22.22.2 / ^24.15 / ≥26）  autoevals 0.6.x   @langfuse/* 6.2.0（tracing/otel/openai/vercel-ai-sdk；OTel 锁 2.x 线 latest-2：sdk-node/exporter 0.223.2 + api 1.9.1）
+inngest 4.27.x                    e2b 2.67.x        @upstash/redis 1.41.x          deepeval 0.9.x（TS 版）
+@playwright/mcp 0.0.86            playwright 1.65.x
+llamaindex 0.12.1（停更互证）       chromadb 3.5.x    agents（CF）0.35.x
+@langchain/langgraph-checkpoint-sqlite 1.1.x / -postgres 1.2.x（第 22 章）   @ag-ui/core|client 1.0.x（第 20 章）
 ⚠️ @ai-sdk 伴随包版本线独立于主包：@ai-sdk/openai 4.0.x、@ai-sdk/react 4.0.x、@ai-sdk/mcp 2.0.x、@ai-sdk/openai-compatible 3.0.x、@ai-sdk/otel 1.0.x——与 ai 7.x 并行属正常
-其他：next 16.4.x、hono 4.13.x（5.0 仍是 RC）、marked 18.2.x、tsx 4.23.x、TypeScript 7.0.x（7.1 Beta 中）、pnpm 12.x、better-sqlite3 13.x
+其他：next 16.5.x、hono 4.13.x（5.0 仍是 RC）、marked 18.4.x、tsx 4.23.x、TypeScript 7.0.x（7.1 Beta 中）、pnpm 12.x、better-sqlite3 13.x
 Node：24 或 26 LTS 均可（26 自 2026-10-28 起为 Active LTS；24 自 2026-10-20 起为维护期 LTS，支持到 2028-04-30）；课程代码在 Node 24.22 上验证；@types/node 大版本与运行时一致
 ```
 

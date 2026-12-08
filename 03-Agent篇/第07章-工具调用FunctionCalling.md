@@ -45,7 +45,7 @@
 
 > ⚠️ **API 选择：Chat Completions 还是 Responses（2026-11 复核）**
 > 本章用 **Chat Completions** 格式（`client.chat.completions.create` + `tool_calls` + `role: "tool"`），因为它是 DeepSeek、Kimi、通义等国内厂商共同兼容的标准，课程主线（`BASE_URL=https://api.deepseek.com`）走的就是它。但要知道边界：
-> - **OpenAI GPT-6 系列（如 GPT-6 Astra、GPT-6.1 Sol）的工具调用只能走 Responses API**（`client.responses.create`），而且会拒绝 `temperature` 参数。Responses 里模型返回 `type: "function_call"` 项（带 `call_id`），你回传 `{ type: "function_call_output", call_id, output }`。规则和本章同构：**每个调用 id 必须有且只有一条对应结果**。
+> - **OpenAI GPT-6 系列（如 GPT-6.2 Astra、GPT-6.2 Sol，以及更早的 GPT-6 Astra、GPT-6.1 Sol）的工具调用只能走 Responses API**（`client.responses.create`），而且会拒绝 `temperature` 参数。Responses 里模型返回 `type: "function_call"` 项（带 `call_id`），你回传 `{ type: "function_call_output", call_id, output }`。规则和本章同构：**每个调用 id 必须有且只有一条对应结果**。
 > - Chat Completions 默认不是 strict 模式；Responses 会尽量把 schema 归一化成 strict（所有字段都列进 `required`、`additionalProperties: false`）。
 > - Anthropic 新版 API 拒绝 `temperature`/`top_p`/`top_k`，它提供 OpenAI 兼容端点，但有限制。
 >

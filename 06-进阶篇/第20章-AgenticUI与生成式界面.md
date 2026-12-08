@@ -190,7 +190,7 @@ export function GenerativeUI({ intent }: { intent: Intent }) {
 
 > 为什么 `REGISTRY` 要写成 `Partial<Record<Intent["component"], …>>`：不写类型时 TS 推断出的对象只有 2 个键，而 `intent.component` 有 4 个可能值，strict 模式下 `REGISTRY[intent.component]` 直接报 TS7053。把枚举类型写进键，「白名单」就从注释变成了编译器检查。
 
-**安全红线**（面试必问）：生成式 UI **绝不让模型输出任意 HTML/JSX**（那是 XSS 直通车，第 18 章 LLM05）——白名单组件 + Zod props 校验是底线；组件文档进 prompt（模型只能选你给的乐高积木）。「生成式 UI 的安全边界在组件白名单」这句话，是前端工程师在 AI 安全面试里最漂亮的答案。
+**安全红线**（面试必问）：生成式 UI **绝不让模型输出任意 HTML/JSX**（那是 XSS 直通车，第 18 章 LLM10 不当输出处理）——白名单组件 + Zod props 校验是底线；组件文档进 prompt（模型只能选你给的乐高积木）。「生成式 UI 的安全边界在组件白名单」这句话，是前端工程师在 AI 安全面试里最漂亮的答案。
 
 ## 20.4 审批流 UI（Human-in-the-loop 的界面面）
 
@@ -305,7 +305,7 @@ export default function AgentPage() {
 ## ⚠️ 常见坑
 
 1. **把工具卡片渲染成「最终回复的装饰」**——它是消息流里的独立部件（`tool-${toolName}` 类型、`part.state` 驱动），与文本部件交错；按 `part.state` 状态机渲染，而不是等「工具结果部件」（v7 没有独立的 tool-result 部件）。取工具名用 `getToolName(part)`：具名部件 `ToolUIPart` 上**没有** `toolName` 字段，只有 `dynamic-tool` 有，直接读会编译失败。
-2. **生成式 UI 直接 `dangerouslySetInnerHTML` 模型输出**——最严重的安全错误（LLM05 + 注入=存储型 XSS）。白名单+校验，没有例外。
+2. **生成式 UI 直接 `dangerouslySetInnerHTML` 模型输出**——最严重的安全错误（LLM10 + 注入=存储型 XSS）。白名单+校验，没有例外。
 3. **审批卡片没展示参数原文**——用户「同意」的和他以为的不是一回事；审计时也说不清。
 4. **`status` 状态机漏态**：useChat 的 status 四态（submitted/streaming/ready/error）之外，Agent 场景还有 waiting-approval/paused/failed-step——自己补全状态机再写 UI，别用布尔值硬拼。
 5. **中断（stop）只断了前端**——流断了但服务端还在烧钱跑完。中断要传到服务端（AbortSignal 贯通到模型调用）。

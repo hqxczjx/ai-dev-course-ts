@@ -207,7 +207,7 @@
 
 | 术语 | 中文 | 一句话解释 |
 |---|---|---|
-| OWASP LLM Top 10 | — | LLM 应用十大风险清单（2025 版），安全章节的目录 |
+| OWASP LLM Top 10 | — | LLM 应用十大风险清单（2026 版，2026-09 发布；过度代理升到 LLM03，系统提示泄露改为 LLM08 隐藏上下文暴露），安全章节的目录 |
 | OWASP Agentic Top 10 | — | 2025-12-09 发布的「2026 版 Agent 应用十大风险」（ASI01-ASI10），针对会调工具、带委托权限行动的 Agent |
 | Prompt Injection | 提示注入 | 见「Prompt 工程」组；LLM 安全第一风险 |
 | Indirect Prompt Injection | 间接注入 | 藏在网页/文档/邮件内容中的注入攻击 |

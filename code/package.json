@@ -19,14 +19,14 @@
     "eval:rag": "npx promptfoo@0.125 eval -c fixtures/promptfooconfig-rag.yaml"
   },
   "dependencies": {
-    "@lancedb/lancedb": "^0.41.0",
+    "@lancedb/lancedb": "^0.42.1",
     "@langchain/textsplitters": "^1.0.2",
     "apache-arrow": "^21.2.0",
     "cheerio": "^1.2.0",
     "dotenv": "^18.0.10",
-    "marked": "^18.2.0",
+    "marked": "^18.4.0",
     "minisearch": "^7.2.0",
-    "openai": "^7.55.0",
+    "openai": "^7.71.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

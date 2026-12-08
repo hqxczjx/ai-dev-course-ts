@@ -57,14 +57,14 @@ docker compose up
 
 ## 16.4 接入：三种姿势（按项目类型选）
 
-> ⚠️ 版本注意（2026-11 复核）：Langfuse TS SDK 已是 **v6**（`@langfuse/*` 6.1.1，2026-11-03；v6.0.0 2026-10-14）。v6 要求 **Node.js ≥22** 与 **自部署 Langfuse ≥4.59.0**（本课程 Node 24/26 + 最新 docker compose 已满足；服务端 2026-11 已到 v4.79）。网上旧教程的 `@langfuse/nodejs` + `langfuse.trace()` 是 **v3 废弃写法**；v6 的新写法仍全部基于 OpenTelemetry，本节的 `LangfuseSpanProcessor` / `observeOpenAI` / `LangfuseVercelAiSdkIntegration` / `startActiveObservation` 用法不变。
+> ⚠️ 版本注意（2026-12 复核）：Langfuse TS SDK 已是 **v6**（`@langfuse/*` 6.2.0，2026-12-02；6.2 只更新了 API 规范，peer 依赖与 6.1.1 相同；v6.0.0 2026-10-14）。v6 要求 **Node.js ≥22** 与 **自部署 Langfuse ≥4.59.0**（本课程 Node 24/26 + 最新 docker compose 已满足；服务端 2026-12 已到 v4.94）。网上旧教程的 `@langfuse/nodejs` + `langfuse.trace()` 是 **v3 废弃写法**；v6 的新写法仍全部基于 OpenTelemetry，本节的 `LangfuseSpanProcessor` / `observeOpenAI` / `LangfuseVercelAiSdkIntegration` / `startActiveObservation` 用法不变。
 
 **先一次性装齐依赖**（版本必须锁，原因见下）：
 
 ```bash
-# Langfuse 6.1.1 + OpenTelemetry 2.x（2.x 维护线：core 2.12.1 / sdk 0.223.2，npm dist-tag: latest-2）
-pnpm add @langfuse/otel@6.1.1 @langfuse/openai@6.1.1 @langfuse/tracing@6.1.1 \
-  @langfuse/vercel-ai-sdk@6.1.1 \
+# Langfuse 6.2.0 + OpenTelemetry 2.x（2.x 维护线：core 2.12.1 / sdk 0.223.2，npm dist-tag: latest-2）
+pnpm add @langfuse/otel@6.2.0 @langfuse/openai@6.2.0 @langfuse/tracing@6.2.0 \
+  @langfuse/vercel-ai-sdk@6.2.0 \
   @opentelemetry/sdk-node@0.223.2 @opentelemetry/api@1.9.1 \
   @opentelemetry/exporter-trace-otlp-http@0.223.2 \
   @opentelemetry/otlp-exporter-base@0.223.2
@@ -73,7 +73,7 @@ pnpm add @langfuse/otel@6.1.1 @langfuse/openai@6.1.1 @langfuse/tracing@6.1.1 \
 pnpm approve-builds protobufjs
 ```
 
-> **为什么锁 OTel 2.x**（2026-11 复核）：Langfuse 6.1.1 的 `@langfuse/otel` peer 仍要求 `@opentelemetry/core ^2.0.1`、`sdk-trace-base ^2.0.1`，并在 6.1.1 把 OTLP exporter peer 收紧到 `<0.300.0`（官方 release：stay on the OpenTelemetry SDK 2.x line）；而 OTel JS 3.x（`sdk-node@0.300+`，2026-10-20 起）要求 `@opentelemetry/api >=1.10.0 <1.11.0` 与 Node ≥22.15。不锁版本时 npm 直接 ERESOLVE。OTel 官方仍在维护 2.x 线（2026-11-09 发布 2.12.1 / 0.223.2，npm dist-tag `latest-2`），锁这条线的最新补丁即可；`sdk-node` 不是 Langfuse 的 peer，**必须手动锁**——这是照抄最容易出事的一行。等 Langfuse 宣布支持 OTel 3 后再整体升级。
+> **为什么锁 OTel 2.x**（2026-12 复核）：Langfuse 6.2.0 的 `@langfuse/otel` peer 仍要求 `@opentelemetry/core ^2.0.1`、`sdk-trace-base ^2.0.1`，OTLP exporter peer 仍是 6.1.1 收紧后的 `<0.300.0`（官方 release：stay on the OpenTelemetry SDK 2.x line）；而 OTel JS 3.x（`sdk-node@0.300+`，2026-10-20 起）要求 `@opentelemetry/api >=1.10.0 <1.11.0` 与 Node ≥22.15。不锁版本时 npm 直接 ERESOLVE。OTel 官方仍在维护 2.x 线（2026-11-09 发布 2.12.1 / 0.223.2，npm dist-tag `latest-2`；到 2026-12-08 仍是最新的 2.x 补丁），锁这条线的最新补丁即可；`sdk-node` 不是 Langfuse 的 peer，**必须手动锁**——这是照抄最容易出事的一行。`@opentelemetry/api` 也要锁：它的 latest 已是 1.10.0，而 2.x 线的 `sdk-node` / `core` 要求 `api <1.10.0`。2026-12-08 用上面这条命令做过一次依赖解析实测，没有冲突。等 Langfuse 宣布支持 OTel 3 后再整体升级。
 >
 > **为什么单独装 `@langfuse/openai` 和 `@langfuse/tracing`**：它们不是 `@langfuse/otel` 的依赖（后者只提供 `LangfuseSpanProcessor`）。pnpm 的 isolated node_modules 不会把传递依赖暴露到项目顶层，不显式安装就是 `ERR_MODULE_NOT_FOUND`。
 
@@ -187,10 +187,10 @@ export async function tracedRetrieve(query: string): Promise<string[]> {
 
 ## 16.5 标准：OTel GenAI 语义约定
 
-上面的一切底层都是 **OpenTelemetry**，而 GenAI 的 OTel 约定（`gen_ai.*` 属性）是 AI SDK 与 Langfuse 能互通的原因（约定已独立成仓 open-telemetry/semantic-conventions-genai，**成熟度仍为 Development 状态**——一个月内就改过 span 类型名和内容采集开关，知道即可）：
+上面的一切底层都是 **OpenTelemetry**，而 GenAI 的 OTel 约定（`gen_ai.*` 属性）是 AI SDK 与 Langfuse 能互通的原因（约定已独立成仓 open-telemetry/semantic-conventions-genai，2026-11-21 发布了独立后的第一个版本 v0.1.0，**成熟度仍为 Development 状态**——几周内就改过 span 类型名、内容采集开关和 workflow span，知道即可）：
 
 - span 名：`chat {model}`、`embeddings {model}`、`execute_tool {toolName}`
-- 关键属性：`gen_ai.request.model`、`gen_ai.usage.input_tokens`（含缓存 token）、`gen_ai.response.finish_reasons`；工具调用参数/结果 `gen_ai.tool.call.arguments` / `gen_ai.tool.call.result` 挂在 `execute_tool` span 上，属于 **Opt-In**（敏感内容）属性（2026-11 复核）
+- 关键属性：`gen_ai.request.model`、`gen_ai.usage.input_tokens`（含缓存 token）、`gen_ai.response.finish_reasons`；工具调用参数/结果 `gen_ai.tool.call.arguments` / `gen_ai.tool.call.result` 挂在 `execute_tool` span 上，属于 **Opt-In**（敏感内容）属性；2026-11-24 起工具定义 `gen_ai.tool.definitions` 也归为需要显式开启的内容（2026-12 复核）
 - **规范层面内容默认不采集**（隐私设计）：2026-10 起规范统一用环境变量 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT`，取值 `NO_CONTENT`（默认）/ `SPAN_ONLY` / `EVENT_ONLY` / `SPAN_AND_EVENT`；早期一些 instrumentation 用过的 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` 是旧名，以你所用 SDK 的文档为准
 - ⚠️ **但具体 SDK 可以有自己的默认**：AI SDK 7 的遥测**默认记录输入与输出**（`recordInputs` / `recordOutputs` 默认为开），接 Langfuse 后用户 prompt 和模型回答会原样进 trace。含个人信息的功能要么在调用上关掉（姿势二的写法），要么在进 trace 前脱敏（第 18 章 `screenOutput`）——这是合规问题，不只是技术问题
 
@@ -227,7 +227,7 @@ Langfuse 不只观测，还有评测面：**Dataset**（测试用例集，含 in
 3. **观测内容含敏感信息**：prompt/输出里的用户 PII 会被记录——**AI SDK 7 的遥测默认就记录输入输出**，`observeOpenAI` 也会记录 prompt 与回答。内容采集开关（16.5 的 `recordInputs`/`recordOutputs`）与脱敏（第 18 章）要一起考虑，这是合规问题不只是技术问题。
 4. **只记成功不记错误**：错误 trace 才是最值钱的观测数据（错误率、错误聚类、失败归因都靠它）。包装层要连异常一起记。
 5. **metadata 不打维度**：没挂 userId/功能名/版本号，成本看板只能看总量不能下钻——接入第一天就想好维度设计（这正是 16.2 说的「metadata 决定分析能力」）。
-6. **OTel 不锁版本**：`pnpm add @opentelemetry/sdk-node` 会装到 3.x，与 Langfuse 6 的 2.x peer 冲突（npm 直接 ERESOLVE，pnpm 装上了也属于未支持的混装）。照 16.4 的命令锁 `0.223.2` / `api@1.9.1`。
+6. **OTel 不锁版本**：`pnpm add @opentelemetry/sdk-node` 会装到 3.x，与 Langfuse 6 的 2.x peer 冲突（npm 直接 ERESOLVE，pnpm 装上了也属于未支持的混装）。照 16.4 的命令锁 `0.223.2` / `api@1.9.1`（`api` 的 latest 已是 1.10.0，超出 2.x 线的 peer 范围）。
 
 ## ✍️ 动手练习
 
